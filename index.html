@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <title>NutriFact</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>NutriFact</h1>
+        <p>Select any fruit or vegetable, then adjust the weight (grams)</p>
+      </header>
+
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search 600+ foods…" />
+        <input
+          id="weight"
+          type="number"
+          value="100"
+          min="1"
+          max="5000"
+          step="1"
+        />
+      </div>
+
+      <div id="results" class="results-grid"></div>
+      <div id="customCard" class="custom-card"></div>
+    </div>
+
+    <footer>
+      Built with <span class="heart">❤️</span> · Created by MuGaw. All rights
+      reserved
+      <audio id="heartbeat-audio" preload="auto">
+        <source
+          src="https://cdn.jsdelivr.net/gh/krsoren/heartbeat@main/heartbeat.mp3"
+          type="audio/mpeg"
+        />
+      </audio>
+    </footer>
+
+    <script defer src="js.js"></script>
+    <script>
+      /* ---------- Heart-beat ---------- */
+      const audio = document.getElementById("heartbeat-audio");
+      const heart = document.querySelector(".heart");
+      setInterval(() => {
+        heart.style.animation = "none";
+        void heart.offsetWidth; // force reflow
+        heart.style.animation = "heartbeat 0.83s 1 ease-in-out";
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+      }, 830);
+    </script>
+  </body>
+</html>
